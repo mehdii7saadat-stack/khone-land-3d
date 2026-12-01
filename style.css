@@ -21,3 +21,4 @@ dialog{max-width:min(620px,calc(100% - 24px));max-height:calc(100% - 28px);width
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(min-width:851px){.filters{grid-template-columns:1.35fr repeat(4,minmax(0,1fr)) auto}}
 .filters :disabled{opacity:.64}
+.viewer-tools button[aria-pressed=true]{background:var(--green);color:white}
