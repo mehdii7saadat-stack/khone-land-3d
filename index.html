@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="خونه‌لند، جست‌وجوی ملک و بازدید تعاملی سه‌بعدی از خانه‌ها">
+<meta name="theme-color" content="#101f1c">
+<title>خونه‌لند | جست‌وجو و بازدید سه‌بعدی ملک</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="viewer.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header wrap">
+  <a class="wordmark" href="#"><span aria-hidden="true">⌂</span> خونه‌لند</a>
+  <nav aria-label="منوی اصلی"><a href="#properties">ملک‌ها</a><a href="#viewer">بازدید سه‌بعدی</a><button type="button" class="nav-button" id="favorites" aria-pressed="false">علاقه‌مندی‌ها <bdi id="favorite-count">۰</bdi></button></nav>
+</header>
+<main>
+  <section class="hero wrap" id="viewer" aria-labelledby="headline">
+    <div class="hero-copy">
+      <p class="eyebrow">جست‌وجوی ملک با بازدید سه‌بعدی</p>
+      <h1 id="headline">خانه را<br><em>از نزدیک ببین.</em></h1>
+      <p>ملک‌ها را بر اساس محله، بودجه و متراژ پیدا کن. بعد مدل سه‌بعدی را بچرخان و واحد دلخواهت را بررسی کن.</p>
+      <a class="button primary" href="#properties">مرور ملک‌ها</a>
+    </div>
+    <div class="viewer">
+      <div class="viewer-top"><div><p>بازدید سه‌بعدی</p><h2 id="model-title" tabindex="-1">رزیدنس سدر</h2></div><bdi class="view-label">360°</bdi></div>
+      <canvas id="model" role="img" aria-label="مدل سه‌بعدی تعاملی ساختمان"></canvas>
+      <div class="viewer-tools">
+        <label for="angle">چرخش <input id="angle" type="range" min="0" max="359" value="35"></label>
+        <label for="zoom">بزرگ‌نمایی <input id="zoom" type="range" min="75" max="130" value="100"></label>
+        <button id="reset" type="button">بازنشانی</button>
+      </div>
+      <div class="model-units" id="model-units" aria-label="انتخاب طبقه"></div>
+    </div>
+  </section>
+  <section class="listings wrap" id="properties" aria-labelledby="properties-title">
+    <div class="section-head"><div><h2 id="properties-title">ملک‌ها</h2><p>آگهی‌ها، قیمت‌ها و تصاویر این نسخه نمونه‌اند.</p></div><p id="result-count" aria-live="polite"></p></div>
+    <form class="filters" id="filters">
+      <label>جست‌وجو<input id="search" type="search" placeholder="نام ملک یا محله" autocomplete="off"></label>
+      <label>نوع معامله<select id="transaction"><option value="">همه</option><option value="buy">خرید</option><option value="rent">اجاره</option></select></label>
+      <label>حداقل متراژ<select id="area"><option value="0">همه</option><option value="90">۹۰ متر</option><option value="120">۱۲۰ متر</option><option value="150">۱۵۰ متر</option></select></label>
+      <label>سقف بودجه<input id="budget" type="number" min="1" step="any" inputmode="decimal" disabled></label>
+      <label>ترتیب<select id="sort"><option value="featured">پیشنهادی</option><option value="area">متراژ بیشتر</option><option value="beds">اتاق بیشتر</option></select></label>
+      <button class="button primary" type="submit">نمایش نتایج</button>
+    </form>
+    <div class="property-grid" id="property-grid"></div>
+    <p id="empty" class="empty" hidden>ملکی با این شرایط پیدا نشد. فیلترها را تغییر بده.</p>
+  </section>
+</main>
+<footer class="wrap"><a class="wordmark" href="#">خونه‌لند</a><a href="https://novaacode.com/#projects">طراحی و توسعه توسط نواکد</a></footer>
+<dialog id="details" aria-labelledby="detail-title">
+  <form method="dialog" class="dialog-close"><button type="submit" aria-label="بستن">×</button></form>
+  <img id="detail-image" alt="">
+  <div class="detail-body"><p id="detail-place" class="eyebrow"></p><h2 id="detail-title"></h2><p id="detail-copy"></p><dl id="detail-specs"></dl><button id="detail-view" class="button primary" type="button">بازدید سه‌بعدی این ملک</button></div>
+</dialog>
+<template id="property-card">
+  <article class="property">
+    <div class="photo"><img alt="" loading="lazy" decoding="async" width="1000" height="667"><button class="save" type="button" aria-pressed="false"></button></div>
+    <div class="property-body"><p class="property-place"></p><h3></h3><div class="property-meta"></div><p class="property-price"></p><div class="property-actions"><button class="button details-button" type="button">جزئیات</button><button class="button preview-button" type="button">نمای سه‌بعدی</button></div></div>
+  </article>
+</template>
+</body>
+</html>
